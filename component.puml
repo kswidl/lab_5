@@ -1,0 +1,63 @@
+@startuml
+title Архітектура системи управління бібліотекою відеоігор
+
+left to right direction
+skinparam componentStyle uml2
+
+package "Система управління бібліотекою відеоігор" {
+
+    component "UI\nІнтерфейс користувача" as UI
+    component "API / Backend" as API
+
+    component "AuthService" as Auth
+    component "GameService" as Game
+    component "LibraryService" as Library
+    component "ReviewService" as Review
+    component "AchievementService" as Achievement
+
+    component "Data Access" as DA
+    database "PostgreSQL" as DB
+
+    interface "IAPI" as IAPI
+    interface "IAuth" as IAuth
+    interface "IGame" as IGame
+    interface "ILibrary" as ILibrary
+    interface "IReview" as IReview
+    interface "IAchievement" as IAchievement
+    interface "IDataAccess" as IData
+
+    UI ..> IAPI
+    API - IAPI
+
+    API ..> IAuth
+    Auth - IAuth
+
+    API ..> IGame
+    Game - IGame
+
+    API ..> ILibrary
+    Library - ILibrary
+
+    API ..> IReview
+    Review - IReview
+
+    API ..> IAchievement
+    Achievement - IAchievement
+
+    Auth ..> IData
+    Game ..> IData
+    Library ..> IData
+    Review ..> IData
+    Achievement ..> IData
+
+    DA - IData
+    DA --> DB
+}
+
+component "External Game API" as ExternalGame
+interface "IExternalGameAPI" as IExternalGameAPI
+
+Game ..> IExternalGameAPI
+ExternalGame - IExternalGameAPI
+
+@enduml
