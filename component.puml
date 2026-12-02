@@ -13,9 +13,12 @@ package "Система управління бібліотекою відеоі
     component "GameService" as Game
     component "LibraryService" as Library
     component "ReviewService" as Review
-    component "AchievementService" as Achievement
 
-    component "Data Access" as DA
+    package "Data Access" {
+        component "GameRepository" as GameRepo
+        component "LibraryRepository" as LibraryRepo
+    }
+
     database "PostgreSQL" as DB
 
     interface "IAPI" as IAPI
@@ -23,7 +26,6 @@ package "Система управління бібліотекою відеоі
     interface "IGame" as IGame
     interface "ILibrary" as ILibrary
     interface "IReview" as IReview
-    interface "IAchievement" as IAchievement
     interface "IDataAccess" as IData
     interface "IDatabase" as IDB
 
@@ -42,24 +44,17 @@ package "Система управління бібліотекою відеоі
     API ..> IReview
     Review - IReview
 
-    API ..> IAchievement
-    Achievement - IAchievement
-
     Auth ..> IData
     Game ..> IData
     Library ..> IData
     Review ..> IData
-    Achievement ..> IData
 
-    DA - IData
-    DA ..> IDB
+    GameRepo - IData
+    LibraryRepo - IData
+
+    GameRepo ..> IDB
+    LibraryRepo ..> IDB
     DB - IDB
 }
-
-component "External Game API" as ExternalGame
-interface "IExternalGameAPI" as IExternalGameAPI
-
-Game ..> IExternalGameAPI
-ExternalGame - IExternalGameAPI
 
 @enduml
