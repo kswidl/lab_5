@@ -25,6 +25,7 @@ package "Система управління бібліотекою відеоі
     interface "IReview" as IReview
     interface "IAchievement" as IAchievement
     interface "IDataAccess" as IData
+    interface "IDatabase" as IDB
 
     UI ..> IAPI
     API - IAPI
@@ -51,7 +52,8 @@ package "Система управління бібліотекою відеоі
     Achievement ..> IData
 
     DA - IData
-    DA --> DB
+    DA ..> IDB
+    DB - IDB
 }
 
 component "External Game API" as ExternalGame
